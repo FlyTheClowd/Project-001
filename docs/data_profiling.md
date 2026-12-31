@@ -268,7 +268,89 @@ Additional limitations include:
 - Develop an interactive Power BI semantic model.
 - Implement financial scenario analysis.
 
-## 10. Supporting Documentation
+## 10. Advanced Resolution Time Analysis
+
+### 10.1 Resolution Time and Customer Satisfaction
+
+A Pearson correlation analysis identified a near-zero
+linear relationship between resolution time and
+customer satisfaction.
+
+Additional segmentation was performed to investigate
+whether tickets with extended resolution times
+experienced materially different satisfaction outcomes.
+
+| Resolution Group | Tickets | Avg. Satisfaction | Dissatisfaction |
+|---|---:|---:|---:|
+| Below 120 Hours | 18,666 | 3.73 | 19.25% |
+| 120 Hours | 1,334 | 3.70 | 20.69% |
+
+The observed difference in dissatisfaction was
+1.44 percentage points.
+
+These findings suggest that resolution duration alone
+provides limited insight into customer dissatisfaction
+within this synthetic dataset.
+
+### 10.2 Potential Upper-Bound Censoring
+
+An investigation into resolution time frequency
+identified a concentration of records at 120 hours.
+
+| Metric | Value |
+|---|---:|
+| Maximum Observed Resolution Time | 120 Hours |
+| Records at Maximum | 1,334 |
+| Percentage of Records | 6.67% |
+
+The concentration suggests potential upper-bound
+censoring or an artificial data generation constraint.
+
+The originating logic has not been independently
+verified.
+
+### 10.3 Analytical Treatment
+
+The following decisions were established:
+
+- Retain all original source records.
+- Preserve reported resolution times.
+- Document potential upper-bound censoring.
+- Monitor maximum-duration tickets separately.
+- Display sample sizes alongside segmented metrics.
+- Avoid imputing unsupported resolution durations.
+
+### 10.4 Preliminary SLA Feasibility
+
+A hypothetical 48-hour resolution threshold was
+evaluated against a proposed 90% compliance objective.
+
+| Metric | Value |
+|---|---:|
+| Evaluated Tickets | 20,000 |
+| Compliant Tickets | 13,846 |
+| Exceeding Threshold | 6,154 |
+| Current Compliance | 69.23% |
+| Target Compliance | 90.00% |
+| Performance Gap | 20.77 pp |
+| Additional Compliant Tickets Required | 4,154 |
+
+The proposed threshold represents elapsed hours.
+No contractual SLA is established by the source data.
+
+### 10.5 Business Recommendations
+
+- Investigate billing and fraud-related processes.
+- Evaluate category-specific dissatisfaction drivers.
+- Monitor resolution efficiency independently.
+- Investigate potential resolution time censoring.
+- Evaluate staffing requirements using workload,
+  capacity and operational demand data.
+
+The findings are exploratory and do not establish
+causation.
+
+## 11. Supporting Documentation
 
 - [Data Source](data_source.md)
 - [Data Dictionary](data_dictionary/data_dictionary.md)
@@ -276,8 +358,8 @@ Additional limitations include:
 
 ---
 
-**Project:** Enterprise Customer Support Analytics  
-**Author:** Duane Smith  
-**Document Version:** 1.0  
-**Analysis Date:** December 28, 2026  
-**Documentation Date:** December 29, 2026
+**Project:** Enterprise Customer Support Analytics
+**Author:** Duane Smith
+**Document Version:** 1.1
+**Analysis Date:** December 28, 2026
+**Documentation Date:** December 30, 2026
